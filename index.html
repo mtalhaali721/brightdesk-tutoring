@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brightdesk tutoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful but precise, like a designer's portfolio, for students and parents
+   IDEA a portfolio that "showcases" subjects instead of projects: floating subject bubbles, drag-me carousel, hover previews
+   PICTURE the hero: avatar with wobbling subject bubbles that dodge the cursor, then the draggable subject carousel
+   COLOUR lavender #e9edf8 ground, ink #0c0b0d, violet #4d2fcc accent, red #c42740 and mauve #9f81a3 support; dark finale
+   TYPE Geist light sans + Instrument Serif italic for the second voice, Geist Mono for small labels
+   LAYOUT centred hero; carousel full bleed; two-column intro; list rows; dark contact band. Phone: stacked, cursor effects off */
+:root{color-scheme:light dark;--bg:light-dark(#e9edf8,#0f0e12);--ink:light-dark(#0c0b0d,#eceff8);--mute:light-dark(#5f6175,#a6a8bf);--card:light-dark(#f6f7fc,#19181e);--line:light-dark(#d2d7e8,#2a2932);--vi:#4d2fcc;--viL:light-dark(#4d2fcc,#9c87ff);--red:#c42740;--mau:#9f81a3;--dk:#0c0b0d;--dkInk:#eceff8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Geist,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+em,.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.mono{font:400 12px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,110px);padding-inline:max(5vw,16px)}
+header.bar{position:sticky;top:0;z-index:40;padding:14px max(5vw,16px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px)}
+.pill{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
+.pill a{font:500 12px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:9px 14px;border-radius:99px}
+.pill a:hover{background:var(--ink);color:var(--bg)}
+.right{justify-self:end;text-align:right}
+.right button{background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--vi);color:#fff;font-size:11px;margin-left:4px;text-decoration:none}
+:focus-visible{outline:2px solid var(--viL);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:0;font:500 16px Geist,sans-serif;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.ink{background:var(--ink);color:var(--bg)}
+.line{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+.hero{text-align:center;padding-top:clamp(20px,3vw,40px)}
+.stage{position:relative;height:clamp(200px,24vw,260px);max-width:720px;margin:0 auto}
+.me{position:absolute;left:50%;top:50%;width:clamp(96px,11vw,124px);height:clamp(118px,13.5vw,150px);transform:translate(-50%,-50%);border-radius:60px;overflow:hidden;background:#cfd5ea;z-index:2;box-shadow:0 20px 40px -20px rgba(12,11,13,.45)}
+.me svg{width:100%;height:100%;display:block}
+.bub{position:absolute;left:0;top:0;width:var(--s);height:var(--s);display:grid;place-items:center;background:#fff;color:#0c0b0d;font:400 calc(var(--s)*.32) Geist,sans-serif;border-radius:46% 54% 52% 48%/55% 45% 55% 45%;box-shadow:0 14px 30px -18px rgba(12,11,13,.5);animation:morph 6s ease-in-out infinite alternate;will-change:transform;z-index:1;user-select:none}
+.bub:nth-child(2n){animation-duration:7.5s;animation-direction:alternate-reverse}
+@keyframes morph{50%{border-radius:56% 44% 42% 58%/45% 58% 42% 55%}100%{border-radius:42% 58% 60% 40%/52% 40% 60% 48%}}
+.tagc{position:absolute;right:12%;top:58%;z-index:3;display:flex;align-items:flex-start;gap:0;pointer-events:none;animation:drift 5s ease-in-out infinite}
+.tagc svg{width:44px;height:44px;filter:drop-shadow(0 8px 10px rgba(12,11,13,.3))}
+.tagc span{background:#0c0b0d;color:#fff;font:500 11px "Geist Mono",monospace;letter-spacing:.08em;padding:5px 10px;border-radius:99px;margin:30px 0 0 -8px;white-space:nowrap}
+@keyframes drift{50%{transform:translate(-18px,10px)}}
+.hero .mono{margin-top:8px}
+h1.big{font-size:clamp(52px,10vw,132px);margin-top:18px}
+h1.big .ln{display:block;overflow:hidden;padding-bottom:.08em}
+h1.big .w{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1.big em{font-size:1.06em}
+@keyframes up{to{transform:none}}
+.lede{max-width:34em;margin:22px auto 0;color:var(--mute);font-size:clamp(17px,1.5vw,19px)}
+.lvl{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin-top:26px}
+.lvl button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:transparent;font:500 15px Geist,sans-serif}
+.lvl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.car{position:relative;margin-top:clamp(36px,5vw,56px)}
+.track{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px) 24px;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none}
+.track::-webkit-scrollbar{display:none}
+.track.drag{scroll-snap-type:none;cursor:grabbing}
+.slide{flex:none;width:clamp(260px,30vw,380px);aspect-ratio:4/3.2;border-radius:22px;padding:22px;scroll-snap-align:center;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:0;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.slide:hover{transform:translateY(-6px) rotate(-.6deg)}
+.slide .glyph{position:absolute;right:-6%;bottom:-18%;font:400 clamp(150px,18vw,220px)/1 "Instrument Serif",serif;opacity:.22;pointer-events:none}
+.slide small{font:500 11px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.slide h3{font-size:clamp(26px,2.6vw,34px);margin-top:6px}
+.slide p{font-size:15px;opacity:.9;max-width:22em;margin-top:8px}
+.slide .go{align-self:flex-start;background:rgba(255,255,255,.95);color:#0c0b0d;border-radius:99px;padding:8px 14px;font:500 14px Geist,sans-serif}
+.dragme{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;background:rgba(255,255,255,.55);backdrop-filter:blur(10px);color:#0c0b0d;border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:12px 22px;font:500 13px "Geist Mono",monospace;letter-spacing:.12em;transition:opacity .4s;z-index:2}
+.car.used .dragme{opacity:0}
+.cnav{display:flex;justify-content:center;gap:8px}
+.cnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.codes{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;margin-top:clamp(40px,6vw,70px)}
+.codes div{display:inline-block;animation:mq 50s linear infinite}
+.codes span{margin:0 28px;font:400 22px "Instrument Serif",serif;color:var(--mute)}
+.codes b{font:500 12px "Geist Mono",monospace;color:var(--ink);margin-right:8px;letter-spacing:.06em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.intro h2{font-size:clamp(30px,3.8vw,50px);line-height:1.08;margin-top:14px}
+.intro p{color:var(--mute)}
+.intro p+p{margin-top:16px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:30px}
+.sh h2{font-size:clamp(40px,6vw,76px)}
+.sh p{color:var(--mute);max-width:26em}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.card .art{height:170px;position:relative;overflow:hidden}
+.card .art svg{width:100%;height:100%;display:block}
+.card .tx{padding:18px 20px 22px}
+.card h3{font-size:24px}
+.card p{color:var(--mute);font-size:15px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;color:var(--mute);background:var(--card)}
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+.row:hover{padding-left:16px}
+.row .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font:400 20px Geist,sans-serif}
+.row h3{font-size:clamp(22px,2.4vw,30px)}
+.row h3 small{font:400 12px "Geist Mono",monospace;color:var(--mute);margin-left:8px;letter-spacing:.04em}
+.row .pr{white-space:nowrap;font-weight:500}
+.row .mono{white-space:nowrap}
+.peek{position:fixed;left:0;top:0;width:250px;border-radius:16px;background:var(--dk);color:var(--dkInk);padding:16px;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.peek.on{opacity:1;transform:translate(-50%,-115%) scale(1)}
+.peek b{font:400 26px "Instrument Serif",serif;display:block}
+.peek ul{margin:8px 0 0;padding-left:16px;font-size:13px;opacity:.85}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.pk.hot{background:var(--vi);color:#fff;border-color:var(--vi)}
+.pk.hot .m{color:#ddd6ff}
+.pk h3{font-size:26px}
+.pk .v{font:400 clamp(40px,4.4vw,54px)/1 "Instrument Serif",serif;white-space:nowrap}
+.pk .m{color:var(--mute);font-size:15px}
+.pk ul{margin:0;padding-left:18px;font-size:15px}
+.pk .btn{margin-top:auto}
+.pk.hot .btn{background:#fff;color:#0c0b0d}
+.faq{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-size:clamp(19px,2vw,24px);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-family:"Geist Mono";transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding-bottom:18px;max-width:44em}
+.finale{background:var(--dk);color:var(--dkInk);border-radius:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 0 0;margin-top:clamp(40px,6vw,80px)}
+.finale .mono{color:#a6a8bf}
+.finale h2{font-size:clamp(56px,11vw,150px);margin:18px 0 28px}
+.finale .grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid #2a2932;padding-top:28px}
+.finale .grid2 p{color:#c9cbdc;font-size:16px}
+.finale .btn.ink{background:var(--dkInk);color:var(--dk)}
+.finale .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:56px;color:#8d8fa6;font-size:14px}
+.sample{font-size:13px;color:var(--mute);margin-top:16px}
+.cur{position:fixed;left:0;top:0;z-index:80;pointer-events:none;display:none}
+.cur svg{width:46px;height:46px;filter:drop-shadow(0 8px 10px rgba(12,11,13,.35));transition:transform .25s}
+.cur span{position:absolute;left:34px;top:34px;background:var(--vi);color:#fff;font:500 11px "Geist Mono",monospace;letter-spacing:.1em;padding:5px 10px;border-radius:99px;white-space:nowrap;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s}
+.cur.lab span{opacity:1;transform:none}
+.cur.lab svg{transform:scale(.8)}
+@media(hover:hover) and (pointer:fine){body.cc,body.cc a,body.cc button,body.cc summary,body.cc .track{cursor:none}body.cc .cur{display:block}}
+dialog{border:0;border-radius:24px;padding:0;width:min(580px,calc(100% - 24px));background:var(--card);color:var(--ink);cursor:auto}
+dialog *{cursor:auto}
+dialog button{cursor:pointer}
+dialog::backdrop{background:rgba(12,11,13,.55);backdrop-filter:blur(3px)}
+.dh{display:flex;gap:14px;align-items:center;padding:22px 22px 0}
+.dh div{flex:1}
+.dh h3{font-size:26px}
+.dh small{color:var(--mute);font-size:14px}
+.dh .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:20px;flex:none}
+.x{width:42px;height:42px;border-radius:50%;border:0;background:var(--bg);font-size:20px}
+.db{padding:16px 22px 22px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.seg button,.days button,.slots button{border:1px solid var(--line);background:var(--bg);border-radius:12px;font-size:14px;font-weight:500}
+.seg button{min-height:42px;padding:0 14px;border-radius:99px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.days button{padding:8px 0;font-size:12px;line-height:1.2}
+.days button b{display:block;font-size:18px;font-weight:500}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slots button{min-height:44px;white-space:nowrap}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.seg button[aria-pressed=true],.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slots button[aria-pressed=true]{background:var(--vi);border-color:var(--vi);color:#fff}
+.db label{display:grid;gap:6px;font-weight:500;font-size:14px;margin-top:14px}
+.db input{font:16px Geist,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.df{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.df b{font:400 30px "Instrument Serif",serif}
+.err{color:var(--red);font-size:14px;margin-top:8px}
+.done{text-align:center}
+.done svg{width:72px;height:72px}
+.lessons{display:grid;gap:10px}
+.lessons div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px}
+.lessons button{border:0;background:none;color:var(--red);font-weight:500;min-height:40px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:32px 16px;text-align:center;color:var(--mute)}
+@media(max-width:900px){.steps,.packs{grid-template-columns:repeat(2,minmax(0,1fr))}.pk.hot{grid-column:1/-1;order:-1}.finale .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){header.bar{grid-template-columns:1fr auto}.pill{display:none}.intro{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:48px minmax(0,1fr) auto}.row .mono{display:none}.tagc{display:none}}
+@media(max-width:600px){.steps,.packs,.finale .grid2{grid-template-columns:minmax(0,1fr)}.days button{font-size:11px}.days button b{font-size:15px}.row h3 small{display:block;margin:4px 0 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1.big .w{transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 4l34 14-14 5-5 15z" fill="#fff" stroke="#0c0b0d" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="curL">View</span></div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<header class="bar">
+  <span class="mono" style="color:var(--ink)">Sam Ahmed</span>
+  <nav class="pill" aria-label="Sections"><a href="#subjects">Subjects</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+  <div class="right mono"><span id="clock">Karachi, PK</span><br><button type="button" id="myBtn">My lessons<span class="cnt" id="myCount">0</span></button></div>
+</header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div class="stage" id="stage">
+    <div class="me" aria-label="Tutor avatar"><svg viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd5ea"/><circle cx="96" cy="22" r="40" fill="#fff" opacity=".5"/><path d="M14 150c4-30 22-44 46-44s42 14 46 44z" fill="#4d2fcc"/><path d="M50 98h20v14c0 6-20 6-20 0z" fill="#d9a27f"/><ellipse cx="60" cy="70" rx="24" ry="29" fill="#e6b592"/><path d="M35 66c-2-24 12-36 27-36 17 0 28 12 25 36-4-10-10-16-26-17-12 0-21 6-26 17z" fill="#2a1f1a"/><circle cx="51" cy="72" r="2.6" fill="#0c0b0d"/><circle cx="69" cy="72" r="2.6" fill="#0c0b0d"/><path d="M52 86q8 6 16 0" fill="none" stroke="#0c0b0d" stroke-width="2.4" stroke-linecap="round"/><rect x="42" y="64" width="16" height="12" rx="5" fill="none" stroke="#0c0b0d" stroke-width="2"/><rect x="62" y="64" width="16" height="12" rx="5" fill="none" stroke="#0c0b0d" stroke-width="2"/><path d="M58 70h4" stroke="#0c0b0d" stroke-width="2"/></svg></div>
+    <div class="tagc"><svg viewBox="0 0 48 48"><path d="M6 4l34 14-14 5-5 15z" fill="#fff" stroke="#0c0b0d" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Grades as usual ↑</span></div>
+  </div>
+  <p class="mono">O &amp; A Level tutor · Cambridge International</p>
+  <h1 class="big" aria-label="Your grades just levelled up."><span class="ln"><span class="w">Your</span> <span class="w">grades</span></span><span class="ln"><em class="w">just</em> <em class="w">levelled</em> <em class="w">up.</em></span></h1>
+  <p class="lede">One-to-one online lessons in maths, sciences and computer science, built around the syllabus and real past papers. Your first 30 minutes are free.</p>
+  <div class="lvl" role="group" aria-label="Choose level"><button type="button" data-lv="O" aria-pressed="true">O Level</button><button type="button" data-lv="A" aria-pressed="false">A Level</button><button type="button" data-lv="" aria-pressed="false">Both</button></div>
+</div></section>
+
+<section id="subjects" aria-label="Subjects">
+  <div class="car" id="car">
+    <div class="track" id="track" tabindex="0" aria-label="Subjects, drag or use arrow keys"></div>
+    <div class="dragme">← DRAG ME →</div>
+  </div>
+  <div class="cnav"><button type="button" id="prev" aria-label="Previous subject">←</button><button type="button" id="next" aria-label="Next subject">→</button></div>
+  <div class="codes" aria-hidden="true"><div id="codes"></div></div>
+</section>
+
+<section class="band" id="about"><div class="wrap intro">
+  <div class="rv"><p class="mono">Introduction</p>
+    <h2>I teach students who refuse to just memorise. Bridging the gap between <em>real understanding</em> and the <em>exam paper</em>.</h2></div>
+  <div class="rv">
+    <p>Most students don't need more notes. They need someone to explain the idea once, properly, and then show them exactly how Cambridge asks about it: the command words, the mark schemes, the traps in Paper 2.</p>
+    <p>Lessons are one to one and online, recorded for revision, with past-paper questions marked every week. Parents get a short progress update each month.</p>
+    <p class="sample">Name, story and avatar are sample content; replace with your own.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><h2>How it <em>works</em></h2><p>The same rhythm for every subject, so students always know what comes next.</p></div>
+  <div class="steps">
+    <article class="card rv"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#4d2fcc"/><circle cx="230" cy="40" r="70" fill="#fff" opacity=".12"/><rect x="60" y="40" width="180" height="100" rx="12" fill="#fff"/><rect x="76" y="58" width="90" height="10" rx="5" fill="#4d2fcc"/><rect x="76" y="78" width="148" height="8" rx="4" fill="#d2d7e8"/><rect x="76" y="94" width="120" height="8" rx="4" fill="#d2d7e8"/><rect x="76" y="114" width="60" height="16" rx="8" fill="#c42740"/></svg></div><div class="tx"><h3>Free <em>trial</em></h3><p>30 minutes to find weak topics and agree a plan before you pay anything.</p></div></article>
+    <article class="card rv"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#c42740"/><circle cx="60" cy="140" r="80" fill="#fff" opacity=".1"/><rect x="50" y="30" width="200" height="112" rx="10" fill="#0c0b0d"/><rect x="58" y="38" width="184" height="96" rx="6" fill="#e9edf8"/><path d="M76 110q30-50 60-20t60-40" fill="none" stroke="#4d2fcc" stroke-width="5" stroke-linecap="round"/><circle cx="216" cy="56" r="12" fill="#c42740"/></svg></div><div class="tx"><h3>Weekly <em>lessons</em></h3><p>60 minutes on a shared whiteboard, recorded so you can rewatch before exams.</p></div></article>
+    <article class="card rv"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#9f81a3"/><g transform="rotate(-8 150 85)"><rect x="80" y="26" width="140" height="120" rx="6" fill="#fff"/><rect x="96" y="44" width="70" height="8" rx="4" fill="#0c0b0d"/><rect x="96" y="62" width="108" height="6" rx="3" fill="#d2d7e8"/><rect x="96" y="76" width="96" height="6" rx="3" fill="#d2d7e8"/><path d="M98 104l10 10 20-22" fill="none" stroke="#1d8a5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="126" font-family="Instrument Serif" font-size="30" font-style="italic" fill="#c42740">A*</text></g></svg></div><div class="tx"><h3>Past <em>papers</em></h3><p>Topic-wise questions every week, marked against the official mark schemes.</p></div></article>
+  </div>
+  <div class="chips rv"><span>Mark schemes</span><span>Command words</span><span>Timed practice</span><span>Practical papers</span><span>Lesson recordings</span><span>Monthly parent update</span><span>WhatsApp doubts</span><span>Crash courses</span></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><h2>Things I <em>teach</em></h2><p id="listP">Hover a subject to preview its topics. Click to book.</p></div>
+  <div class="list" id="list"></div>
+</div></section>
+
+<section class="band" id="pricing" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><h2>Simple <em>pricing</em></h2><p id="rateP">Showing O Level rates.</p></div>
+  <div class="packs" id="packs"></div>
+  <p class="sample">Prices are examples in Pakistani rupees; set your own before sharing.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap faq">
+  <div class="sh rv"><h2>Good <em>questions</em></h2></div>
+  <details><summary>Which exam boards do you cover?</summary><p>Cambridge International (CAIE) O Level and AS &amp; A Level. On Edexcel or another board? Message me and we'll compare syllabuses.</p></details>
+  <details><summary>Can I take more than one subject?</summary><p>Yes. Book each subject separately; packages can be split across subjects.</p></details>
+  <details><summary>What if I miss a lesson?</summary><p>Reschedule up to 12 hours before at no cost. You still get the recording and notes.</p></details>
+  <details><summary>Do you run crash courses before exams?</summary><p>Yes, from March to May: intensive past-paper sessions for each paper, in small groups.</p></details>
+</div></section>
+
+<section class="band finale" id="contact"><div class="wrap">
+  <p class="mono" id="exam">Next Cambridge series: May/June 2027</p>
+  <h2>Let's <em>talk.</em></h2>
+  <div class="grid2">
+    <div><p class="mono">Book</p><p style="margin:8px 0 16px">Start with a free 30-minute trial in any subject.</p><a class="btn ink" href="#subjects">Choose a subject</a></div>
+    <div><p class="mono">WhatsApp</p><p style="margin-top:8px">+92 300 0000000<br>Replies within a few hours</p></div>
+    <div><p class="mono">Email</p><p style="margin-top:8px">hello@brightdesk.example<br>For parents and schools</p></div>
+  </div>
+  <div class="foot"><span>© Brightdesk tutoring · Sam Ahmed</span><span>Contact details are sample text</span></div>
+</div></section>
+
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+<dialog id="my" aria-labelledby="myT"><div class="dh"><div><h3 id="myT">My <em>lessons</em></h3><small>Saved in this browser only</small></div><button class="x" data-close aria-label="Close">×</button></div><div class="db" id="myBody"></div></dialog>
+
+<script>
+{
+const CUR='Rs';
+const S=[
+ {lv:'O',n:'Mathematics',c:'4024',col:'#4d2fcc',ab:'∑',p:3000,d:'Algebra to trigonometry, with Paper 1 and 2 technique.',t:['Algebra and graphs','Geometry and trigonometry','Statistics and probability']},
+ {lv:'O',n:'Additional Maths',c:'4037',col:'#1d14d3',ab:'∫',p:3500,d:'The bridge to A Level maths: functions and first calculus.',t:['Functions and quadratics','Differentiation and integration','Vectors and kinematics']},
+ {lv:'O',n:'Physics',c:'5054',col:'#c42740',ab:'⚛',p:3000,d:'Forces, electricity and waves, with practical questions.',t:['Forces and motion','Electricity and circuits','Waves, light and sound']},
+ {lv:'O',n:'Chemistry',c:'5070',col:'#1d7a55',ab:'⚗',p:3000,d:'Bonding, moles and organic, explained from the ground up.',t:['Atomic structure and bonding','Stoichiometry and moles','Organic chemistry']},
+ {lv:'O',n:'Biology',c:'5090',col:'#51254b',ab:'❦',p:3000,d:'Cells to ecosystems, with diagram and data questions.',t:['Cells and enzymes','Human physiology','Ecology and inheritance']},
+ {lv:'O',n:'Computer Science',c:'2210',col:'#0c0b0d',ab:'{}',p:3000,d:'Theory plus pseudocode and programming practice.',t:['Data representation','Algorithms and pseudocode','Programming practice']},
+ {lv:'A',n:'Mathematics',c:'9709',col:'#4d2fcc',ab:'∑',p:4500,d:'Pure 1 and 3, mechanics and statistics papers.',t:['Pure Mathematics 1 and 3','Mechanics','Probability and Statistics']},
+ {lv:'A',n:'Further Maths',c:'9231',col:'#1d14d3',ab:'∞',p:5500,d:'Complex numbers, matrices and differential equations.',t:['Complex numbers and matrices','Differential equations','Further mechanics and statistics']},
+ {lv:'A',n:'Physics',c:'9702',col:'#c42740',ab:'⚛',p:4500,d:'From kinematics to quantum, with Paper 3 and 5 practicals.',t:['Kinematics and dynamics','Fields and electromagnetism','Quantum and nuclear physics']},
+ {lv:'A',n:'Chemistry',c:'9701',col:'#1d7a55',ab:'⚗',p:4500,d:'Physical, inorganic and organic, plus spectroscopy.',t:['Physical chemistry','Inorganic chemistry','Organic synthesis and spectroscopy']},
+ {lv:'A',n:'Biology',c:'9700',col:'#51254b',ab:'❦',p:4500,d:'Biomolecules to genetics, with planning questions.',t:['Cell biology and biomolecules','Genetics and evolution','Practical skills, Papers 3 and 5']},
+ {lv:'A',n:'Computer Science',c:'9618',col:'#0c0b0d',ab:'{}',p:4500,d:'Data structures, Python and both theory papers.',t:['Data structures and algorithms','Python programming','Theory papers 1 and 3']}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>CUR+' '+n.toLocaleString('en-US');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let store={les:[],lv:'O'};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem('bd2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('bd2',JSON.stringify(store))}catch(e){}};
+let lv=store.lv;
+
+/* headline word stagger */
+document.querySelectorAll('h1.big .w').forEach((w,i)=>w.style.animationDelay=(.15+i*.09)+'s');
+
+/* live clock + exam series */
+const tick=()=>{try{$('clock').textContent='Karachi, PK · '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Karachi'})}catch(e){}};tick();setInterval(tick,30000);
+{const now=new Date(),y=now.getFullYear();const s=[[new Date(y,3,25),'May/June '+y],[new Date(y,9,1),'Oct/Nov '+y],[new Date(y+1,3,25),'May/June '+(y+1)]].find(x=>x[0]>now);const wk=Math.round((s[0]-now)/6048e5);$('exam').textContent=`Next Cambridge series: ${s[1]} · about ${wk} weeks away`}
+
+/* floating bubbles that dodge the cursor */
+const stage=$('stage');
+const B=['∑','⚛','⚗','❦','{}','∫','π','A*'];
+const bubs=B.map((g,i)=>{const el=document.createElement('div');el.className='bub';const s=[70,62,76,58,66,54,60,64][i];el.style.setProperty('--s',s+'px');el.textContent=g;el.setAttribute('aria-hidden','true');stage.appendChild(el);return {el,s,a:i/B.length*Math.PI*2+.3,ph:i*1.7,x:0,y:0,vx:0,vy:0}});
+let mx=-999,my=-999;
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+stage.addEventListener('pointerleave',()=>{mx=my=-999});
+let t0=performance.now();
+function loop(t){
+ const W=stage.clientWidth,H=stage.clientHeight,cx=W/2,cy=H/2,rx=Math.min(W*.42,300),ry=H*.36,k=(t-t0)/1000;
+ bubs.forEach((b,i)=>{
+  const tx=cx+Math.cos(b.a+k*.08)*rx*(i%2?.78:1)+Math.sin(k*.9+b.ph)*8-b.s/2;
+  const ty=cy+Math.sin(b.a+k*.08)*ry*(i%2?.8:1)+Math.cos(k*1.1+b.ph)*10-b.s/2;
+  let fx=(tx-b.x)*.04,fy=(ty-b.y)*.04;
+  const dx=b.x+b.s/2-mx,dy=b.y+b.s/2-my,d=Math.hypot(dx,dy);
+  if(d<120&&d>0){const f=(120-d)/120*6;fx+=dx/d*f;fy+=dy/d*f}
+  b.vx=(b.vx+fx)*.82;b.vy=(b.vy+fy)*.82;b.x+=b.vx;b.y+=b.vy;
+  b.el.style.transform=`translate(${b.x}px,${b.y}px) rotate(${Math.sin(k+b.ph)*8}deg)`;
+ });
+ if(!reduce)requestAnimationFrame(loop);
+}
+{const W=stage.clientWidth,H=stage.clientHeight;bubs.forEach((b,i)=>{b.x=W/2+Math.cos(b.a)*Math.min(W*.42,300)*(i%2?.78:1)-b.s/2;b.y=H/2+Math.sin(b.a)*H*.36*(i%2?.8:1)-b.s/2})}
+requestAnimationFrame(loop);
+
+/* syllabus code marquee */
+$('codes').innerHTML=[0,1].map(()=>S.map(s=>`<span><b>${s.c}</b>${s.lv} Level ${s.n}</span>`).join('')).join('');
+
+/* render */
+function render(){
+ document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
+ const r=S.map((s,i)=>({...s,i})).filter(s=>!lv||s.lv===lv);
+ $('track').innerHTML=r.map(s=>`<button class="slide" data-book="${s.i}" data-cur="Book" style="background:${s.col}"><span class="glyph">${esc(s.ab)}</span><span><small>${s.lv==='O'?'O Level':'AS & A Level'} · ${s.c}</small><h3>${s.n}</h3><p>${s.d}</p></span><span class="go">Book a free trial →</span></button>`).join('');
+ $('list').innerHTML=r.map(s=>`<button class="row" data-book="${s.i}" data-peek="${s.i}" data-cur="Book"><span class="ic" style="background:${s.col}">${esc(s.ab)}</span><h3>${s.n}<small>${s.lv} Level · ${s.c}</small></h3><span class="mono">${s.t[0]}</span><span class="pr">${money(s.p)}<span class="mono" style="font-size:11px"> /hr</span></span></button>`).join('');
+ const base=lv==='A'?4500:3000;
+ $('rateP').textContent=`Showing ${lv==='A'?'A Level':'O Level'} rates. Switch level at the top of the page.`;
+ const P=[
+  {n:'Single',v:base,u:'one 60-minute lesson',f:['Shared whiteboard','Recording and notes','Homework questions']},
+  {n:'Monthly',v:Math.round(base*8*.9/100)*100,u:'8 lessons · save 10%',f:['Everything in single','Monthly parent update','Past papers marked weekly'],hot:1},
+  {n:'Crash course',v:Math.round(base*12*.6/100)*100,u:'12 group sessions, Mar–May',f:['Groups of up to 6','Timed past-paper practice','Examiner-style feedback']}];
+ $('packs').innerHTML=P.map(p=>`<div class="pk rv in${p.hot?' hot':''}"><h3>${p.n}</h3><div class="v">${money(p.v)}</div><span class="m">${p.u}</span><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'':'ink'}" href="#subjects">Choose a subject</a></div>`).join('');
+ $('myCount').textContent=store.les.length;
+}
+document.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{lv=b.dataset.lv;store.lv=lv;save();render();$('track').scrollTo({left:0})}));
+
+/* draggable carousel with momentum */
+const tr=$('track');let down=false,sx=0,sl=0,moved=0,vel=0,lx=0,raf=0;
+tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;sx=lx=e.clientX;sl=tr.scrollLeft;vel=0;cancelAnimationFrame(raf);tr.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));tr.scrollLeft=sl-dx;vel=e.clientX-lx;lx=e.clientX;if(moved>4)$('car').classList.add('used')});
+addEventListener('pointerup',()=>{if(!down)return;down=false;const glide=()=>{if(Math.abs(vel)<.5){tr.classList.remove('drag');return}tr.scrollLeft-=vel;vel*=.94;raf=requestAnimationFrame(glide)};reduce?tr.classList.remove('drag'):glide()});
+tr.addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault()}},true);
+tr.addEventListener('scroll',()=>{if(tr.scrollLeft>20)$('car').classList.add('used')},{passive:true});
+const step=d=>{const s=tr.querySelector('.slide');tr.scrollBy({left:d*((s?s.offsetWidth:300)+18),behavior:reduce?'auto':'smooth'})};
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* custom cursor with label + hover preview */
+const cur=$('cur'),peek=$('peek');let cx=-100,cy=-100,px=-100,py=-100;
+if(fine&&!reduce){document.body.classList.add('cc');
+ addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;
+  const lab=e.target.closest&&e.target.closest('[data-cur],.track');
+  cur.classList.toggle('lab',!!lab);if(lab)$('curL').textContent=lab.dataset.cur||'Drag';
+  const pk=e.target.closest&&e.target.closest('[data-peek]');
+  if(pk){const s=S[+pk.dataset.peek];if(peek.dataset.i!==pk.dataset.peek){peek.dataset.i=pk.dataset.peek;peek.innerHTML=`<span class="mono" style="color:#a6a8bf">${s.lv} Level · ${s.c}</span><b>${s.n}</b><ul>${s.t.map(x=>`<li>${x}</li>`).join('')}</ul>`;peek.style.borderTop=`6px solid ${s.col==='#0c0b0d'?'#9f81a3':s.col}`}peek.classList.add('on')}else peek.classList.remove('on')});
+ const follow=()=>{px+=(cx-px)*.22;py+=(cy-py)*.22;cur.style.transform=`translate(${px-6}px,${py-4}px)`;peek.style.left=px+'px';peek.style.top=py+'px';requestAnimationFrame(follow)};follow();
+ document.addEventListener('pointerleave',()=>{cx=cy=-100});
+}
+
+/* scroll reveal */
+if('IntersectionObserver' in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)})}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+
+/* booking */
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i+1);return d});
+const times=d=>d.getDay()===0||d.getDay()===6?['10:00','11:00','12:00','15:00','16:00','17:00']:['16:00','17:00','18:00','19:00','20:00','21:00'];
+const taken=(si,di,h)=>(si*13+di*7+parseInt(h)*3)%5===0;
+let bk=null;
+function drawBook(){
+ const s=S[bk.si],d=$('dlg'),day=days[bk.day];
+ if(bk.done){d.innerHTML=`<div class="db done"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#4d2fcc"/><path d="M22 37l9 9 19-21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="dT" style="font-size:30px;margin:12px 0 6px">Lesson <em>requested</em></h3><p>${s.lv} Level ${s.n} · ${esc(bk.label)}</p><p class="sample">Demo only: no booking is sent and nothing is charged yet.</p><div class="df" style="justify-content:center"><button class="btn line" data-close>Done</button><button class="btn ink" id="seeMy">See my lessons</button></div></div>`;return}
+ d.innerHTML=`<div class="dh"><span class="ic" style="background:${s.col}">${esc(s.ab)}</span><div><h3 id="dT">${s.n}</h3><small>${s.lv} Level · syllabus ${s.c} · Pakistan time</small></div><button class="x" data-close aria-label="Close">×</button></div>
+ <div class="db"><div class="seg" role="group" aria-label="Lesson type"><button data-type="trial" aria-pressed="${bk.type==='trial'}">Free trial · 30 min</button><button data-type="full" aria-pressed="${bk.type==='full'}">Lesson · 60 min</button></div>
+ <div class="days">${days.map((x,i)=>`<button data-day="${i}" aria-pressed="${bk.day===i}">${x.toLocaleDateString(undefined,{weekday:'short'})}<b>${x.getDate()}</b></button>`).join('')}</div>
+ <div class="slots">${times(day).map(h=>{const t=taken(bk.si,bk.day,h);return `<button data-slot="${h}" ${t?'disabled':''} aria-pressed="${bk.slot===h}" aria-label="${h}${t?' already booked':''}">${h}</button>`}).join('')}</div>
+ <label for="bn">Student name<input id="bn" value="${esc(bk.name||'')}" autocomplete="name"></label>
+ <label for="bt">Topics you want help with (optional)<input id="bt" value="${esc(bk.topic||'')}" placeholder="e.g. moles, Paper 2 timing"></label>
+ <p class="err" id="berr" role="alert"></p>
+ <div class="df"><b>${bk.type==='trial'?'Free':money(s.p)}</b><button class="btn ink" id="conf">${bk.slot?'Request '+bk.slot:'Pick a time'}</button></div></div>`;
+}
+const keep=()=>{if($('bn')){bk.name=$('bn').value;bk.topic=$('bt').value}};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-book]');
+ if(b){bk={si:+b.dataset.book,day:0,slot:null,type:'trial'};peek.classList.remove('on');drawBook();$('dlg').showModal();return}
+ const ty=e.target.closest('[data-type]');if(ty){keep();bk.type=ty.dataset.type;drawBook();return}
+ const dy=e.target.closest('[data-day]');if(dy){keep();bk.day=+dy.dataset.day;bk.slot=null;drawBook();return}
+ const sl=e.target.closest('[data-slot]');if(sl&&!sl.disabled){keep();bk.slot=sl.dataset.slot;drawBook();return}
+ if(e.target.id==='conf'){keep();if(!bk.slot){$('berr').textContent='Pick a time first.';return}if(!bk.name.trim()){$('berr').textContent='Add the student name.';return}
+  const s=S[bk.si];bk.label=days[bk.day].toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+' at '+bk.slot+(bk.type==='trial'?' (free trial)':'');
+  store.les.push({s:`${s.lv} Level ${s.n}`,who:bk.name.trim(),label:bk.label,at:Date.now()});save();bk.done=true;drawBook();render();return}
+ if(e.target.id==='seeMy'){$('dlg').close();openMy();return}
+ if(e.target.closest('[data-close]')){e.target.closest('dialog').close();return}
+ const cx2=e.target.closest('[data-cancel]');if(cx2){store.les.splice(+cx2.dataset.cancel,1);save();render();openMy()}
+});
+['dlg','my'].forEach(i=>$(i).addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()}));
+function openMy(){$('myBody').innerHTML=store.les.length?`<div class="lessons">${store.les.map((l,i)=>`<div><span><b>${esc(l.s)}</b> · ${esc(l.who)}<br><small style="color:var(--mute)">${esc(l.label)}</small></span><button data-cancel="${i}">Cancel</button></div>`).join('')}</div>`:`<div class="empty">No lessons yet. Pick a subject and book a free trial.</div>`;if(!$('my').open)$('my').showModal()}
+$('myBtn').addEventListener('click',openMy);
+
+render();
+}
+</script>
+</body>
+</html>
