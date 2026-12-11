@@ -1,5 +1,7 @@
 {
 const CUR='Rs';
+/* Your WhatsApp number in international format, digits only (country code, no + or leading 0). */
+const WA='923000000000';
 const S=[
  {lv:'O',n:'Mathematics',c:'4024',col:'#4d2fcc',ab:'∑',p:3000,d:'Algebra to trigonometry, with Paper 1 and 2 technique.',t:['Algebra and graphs','Geometry and trigonometry','Statistics and probability']},
  {lv:'O',n:'Additional Maths',c:'4037',col:'#1d14d3',ab:'∫',p:3500,d:'The bridge to A Level maths: functions and first calculus.',t:['Functions and quadratics','Differentiation and integration','Vectors and kinematics']},
@@ -106,9 +108,10 @@ const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.se
 const times=d=>d.getDay()===0||d.getDay()===6?['10:00','11:00','12:00','15:00','16:00','17:00']:['16:00','17:00','18:00','19:00','20:00','21:00'];
 const taken=(si,di,h)=>(si*13+di*7+parseInt(h)*3)%5===0;
 let bk=null;
+const waLink=s=>{const msg=`Hi, I'd like to book a ${bk.type==='trial'?'free 30-minute trial':'60-minute lesson'} in ${s.lv} Level ${s.n} (${s.c}).\nStudent: ${bk.name.trim()}\nTime: ${bk.label}${bk.topic&&bk.topic.trim()?`\nTopics: ${bk.topic.trim()}`:''}`;return 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg)};
 function drawBook(){
  const s=S[bk.si],d=$('dlg'),day=days[bk.day];
- if(bk.done){d.innerHTML=`<div class="db done"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#4d2fcc"/><path d="M22 37l9 9 19-21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="dT" style="font-size:30px;margin:12px 0 6px">Lesson <em>requested</em></h3><p>${s.lv} Level ${s.n} · ${esc(bk.label)}</p><p class="sample">Demo only: no booking is sent and nothing is charged yet.</p><div class="df" style="justify-content:center"><button class="btn line" data-close>Done</button><button class="btn ink" id="seeMy">See my lessons</button></div></div>`;return}
+ if(bk.done){d.innerHTML=`<div class="db done"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#4d2fcc"/><path d="M22 37l9 9 19-21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 id="dT" style="font-size:30px;margin:12px 0 6px">Lesson <em>requested</em></h3><p>${s.lv} Level ${s.n} · ${esc(bk.label)}</p><p class="sample">Last step: send the request on WhatsApp so it reaches me. Nothing is charged.</p><div class="df" style="justify-content:center"><a class="btn ink" href="${waLink(s)}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn line" id="seeMy">See my lessons</button><button class="btn line" data-close>Done</button></div></div>`;return}
  d.innerHTML=`<div class="dh"><span class="ic" style="background:${s.col}">${esc(s.ab)}</span><div><h3 id="dT">${s.n}</h3><small>${s.lv} Level · syllabus ${s.c} · Pakistan time</small></div><button class="x" data-close aria-label="Close">×</button></div>
  <div class="db"><div class="seg" role="group" aria-label="Lesson type"><button data-type="trial" aria-pressed="${bk.type==='trial'}">Free trial · 30 min</button><button data-type="full" aria-pressed="${bk.type==='full'}">Lesson · 60 min</button></div>
  <div class="days">${days.map((x,i)=>`<button data-day="${i}" aria-pressed="${bk.day===i}">${x.toLocaleDateString(undefined,{weekday:'short'})}<b>${x.getDate()}</b></button>`).join('')}</div>
