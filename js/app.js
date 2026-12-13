@@ -84,7 +84,7 @@ $('signs').innerHTML=Object.entries(LV).map(([k,l],i)=>`<button type="button" cl
 const signs=[...document.querySelectorAll('.sign')];
 /* each card hangs where it always did: alternating left and right, 800px further down the corridor each time */
 let sx=1;
-const layout=()=>{sx=innerWidth<=700?.45:1};
+const layout=()=>{sx=innerWidth<=700?.3:1};
 layout();addEventListener('resize',layout);
 const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeO=t=>1-Math.pow(1-t,3);
 const heroEnd=()=>flyEl.offsetTop+flyEl.offsetHeight-innerHeight;
@@ -103,7 +103,7 @@ function shot(p){
  q.style.transform=`translate(-50%,calc(-50% + ${((1-qi)*40-qo*90).toFixed(1)}px)) scale(${(1-qo*.08).toFixed(3)})`;
  // the camera walks past the cards as before; each fades in down the corridor, can be clicked while in view, and fades as it goes by
  signs.forEach((s,i)=>{
-  const z=1000+i*800,d=z-cam,o=Math.min(cl((p-.42)/.08),cl((d+160)/220));
+  const z=1000+i*800,d=z-cam,o=Math.min(cl((p-.42)/.08),sx<1?cl(d/120):cl((d+160)/220)); // on phones a card fades before it grows past the screen edge
   s.style.transform=`translate3d(${((i%2?300:-300)*sx).toFixed(1)}px,-40px,${-z}px)`;
   s.style.opacity=o.toFixed(3);s.style.visibility=p<.42?'hidden':'visible';s.style.pointerEvents=o>.6?'':'none'; // passed cards stay focusable for the keyboard
  });
@@ -159,7 +159,9 @@ function drawTiles(){
  const t=$('tiles');
  if(!lv){t.innerHTML=`<div class="tiles-empty"><span aria-hidden="true">↑</span> Tell me what you're studying first, and the subjects and prices appear here.</div>`;return}
  const ids=sel[lv];
- t.innerHTML=S.map((s,i)=>({s,i})).filter(x=>x.s.lv===lv).map(({s,i},k)=>{const on=ids.includes(i);return `<button type="button" class="tile" data-pick="${i}" data-peek="${i}" data-cur="${on?'Remove':'Add'}" aria-pressed="${on}" style="--c:${s.col};--i:${k}"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ic" aria-hidden="true">${esc(s.ab)}</span><small>${esc(lvLabel(s))} · ${esc(s.c)}</small><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><span class="pr"><b>${money(s.p)}</b> / session</span></button>`}).join('');
+ t.innerHTML=S.map((s,i)=>({s,i})).filter(x=>x.s.lv===lv).map(({s,i},k)=>{const on=ids.includes(i);return `<button type="button" class="tile" data-pick="${i}" data-peek="${i}" data-cur="${on?'Remove':'Add'}" aria-pressed="${on}" style="--c:${s.col};--i:${k}"><span class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ic" aria-hidden="true">${esc(s.ab)}</span><small>${esc(lvLabel(s))} · ${esc(s.c)}</small><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><span class="pr"><b>${money(s.p)}</b> / session</span></button>`}).join('')
+  // the free call card closes the list, as the free-call print closes the gallery
+  +`<button type="button" class="tile tcall" data-panel="call" style="--c:var(--vi)"><span class="ic" aria-hidden="true">?</span><small>Free · 30 minutes</small><h3>Confused? We've got you covered</h3><p>Not sure what to pick? Book a free one-to-one call and talk it through with us.</p><span class="go">Book a quick call →</span></button>`;
 }
 
 /* step 2 as a gallery: each subject hangs as a framed print on the outer wall of a curved hall.
@@ -190,11 +192,13 @@ function drawHall(enter){
  if(enter&&!reduce){hall.classList.remove('enter');void hall.offsetWidth;hall.classList.add('enter');entry=1;entryT0=performance.now()}
  gMeasure();
 }
-const wRange=()=>{const n=Math.max(prints.length,1);return [G.first-G.ahead-8,G.first+(n-1)*G.step-G.ahead+6]};
+const wRange=()=>{const n=Math.max(prints.length,1);return [G.first-G.ahead-8,G.first+(n-1)*G.step-G.ahead-1]}; // the walk stops with the last print in view
 function gMeasure(){if(view!=='g')return;const span=gal.offsetHeight-innerHeight;gTarget=span>0?cl(-gal.getBoundingClientRect().top/span):0}
 function gShot(p,e){
  const [a,b]=wRange(),walk=a+(b-a)*p-e*20;
  gworld.style.transform=`translateZ(${(-e*700).toFixed(1)}px) rotateY(${(G.look-e*14).toFixed(2)}deg) translate3d(${(-geo.Rm).toFixed(1)}px,0,0) rotateY(${(-walk).toFixed(2)}deg)`;
+ // prints well behind the camera are hidden: on narrow screens they would otherwise swing back into view, huge and mirrored
+ {const th=geo.s<.7?25:60,f=walk+G.ahead-th;[...hall.children].forEach((el,k)=>{const q=prints[k];if(!q)return;const o=cl((q.phi-f)/8);el.style.opacity=o<1?o.toFixed(3):'';el.style.visibility=o<=0?'hidden':''})}
  let best=-1,bd=1e9;prints.forEach((q,k)=>{const d=Math.abs(q.phi-(walk+G.ahead));if(d<bd){bd=d;best=k}});
  if(best!==curPrint){curPrint=best;const nm=$('gName');nm.textContent=best<0?'Pick your subjects':prints[best].call?'Not sure?':S[prints[best].i].n;if(!reduce){nm.classList.remove('swap');void nm.offsetWidth;nm.classList.add('swap')}}
 }

@@ -262,7 +262,7 @@ dialog::backdrop{background:rgba(12,11,13,.55);backdrop-filter:blur(3px)}
 @media(max-width:720px){header.bar{grid-template-columns:1fr auto}.pill{display:none}.intro{grid-template-columns:minmax(0,1fr)}.tagc{display:none}}
 @media(max-width:600px){.steps,.packs,.finale .grid2{grid-template-columns:minmax(0,1fr)}.days button{font-size:11px}.days button b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1.big .w{transform:none}.rv{opacity:1;transform:none}.grain{display:none}}
-@media(max-width:700px){.scene{--W:760px;--H:1000px;--sx:.6;perspective:520px}.sign{width:200px;left:-100px;top:-105px;padding:14px 15px;border-radius:16px}.sign i{font-size:40px}.sign b{font-size:20px;margin-top:8px}.sign small{font-size:12px}.sign span{font-size:11px;margin-top:10px}.sign em{margin-top:10px;padding:6px 10px;font-size:11px}.endw span{font-size:92px}.walk{display:none}.right button{font-size:14px}}
+@media(max-width:700px){.scene{--W:760px;--H:1000px;--sx:.6;perspective:520px}.sign{width:230px;left:-115px;top:-110px;padding:14px 15px;border-radius:16px}.sign i{font-size:40px}.sign b{font-size:20px;margin-top:8px}.sign small{font-size:12px}.sign span{font-size:11px;margin-top:10px}.sign em{margin-top:10px;padding:6px 10px;font-size:11px}.endw span{font-size:92px}.walk{display:none}.right button{font-size:14px}}
 @media(max-width:420px){.right .cta{display:none}}
 @media(prefers-reduced-motion:reduce){.walk{display:none}}
 .ask>.mono{display:inline-flex;align-items:center;background:rgba(246,247,252,.92);padding:4px 12px 4px 4px;border-radius:99px;margin-bottom:14px}
@@ -333,7 +333,7 @@ h1.big em{color:var(--vi)}
 .portal .pg{font:italic 400 clamp(140px,24vw,320px)/.85 "Instrument Serif",serif}
 .portal .pn{font:900 clamp(30px,4.6vw,64px)/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
 .portal .pm{font:500 12px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
-@media(max-width:700px){.print{width:170px;margin:-160px 0 0 -85px}.art .g{font-size:72px}.gcopy{right:16px;bottom:120px}.gside{bottom:24px;right:16px;left:16px;grid-auto-flow:column;justify-content:space-between;align-items:end;text-align:left}.has-dock .gcopy{bottom:240px}.has-dock .gside{bottom:150px}.gcam .gslot{top:78px}.vt{display:none}.gside .mono{display:none}.has-dock .gcopy{bottom:200px}.gside,.has-dock .gside{top:44%;bottom:auto;left:8px;right:8px;display:block;pointer-events:none}.gnav{width:100%;justify-content:space-between}.gnav button{pointer-events:auto;background:rgba(255,255,255,.88)}.gname{font-size:clamp(40px,13vw,64px)}.gscene{transform:translateY(-6vh)}}
+@media(max-width:700px){.print{width:170px;margin:-160px 0 0 -85px}.art .g{font-size:72px}.gcopy{right:16px;bottom:120px}.gside{bottom:24px;right:16px;left:16px;grid-auto-flow:column;justify-content:space-between;align-items:end;text-align:left}.has-dock .gcopy{bottom:240px}.has-dock .gside{bottom:150px}.gcam .gslot{top:78px}.vt{display:none}.gside .mono{display:none}.has-dock .gcopy{bottom:200px}.gside,.has-dock .gside{top:58%;bottom:auto;left:8px;right:8px;display:block;pointer-events:none}.gnav{width:100%;justify-content:space-between}.gnav button{pointer-events:auto;background:rgba(255,255,255,.88)}.gname{font-size:clamp(40px,13vw,64px)}.gscene{transform:translateY(-6vh)}}
 @media(prefers-reduced-motion:reduce){.hall.enter .pi{animation:none}}
 /* the gate: until a level is chosen the page ends at step 1 */
 body.locked .fly~*:not(dialog):not(script):not(.portal):not(.backwipe):not(.chipfly){display:none!important}
@@ -401,3 +401,16 @@ body:not(.locked) .fly{display:none}
 .pcall .add{background:var(--vi);border-color:var(--vi);color:#fff}
 .pcall .add::after{content:"Book a quick call →"}
 .pcall:hover .frame,.pcall:focus-visible .frame{box-shadow:0 0 0 6px var(--vi),0 0 0 14px rgba(77,47,204,.2),16px 24px 44px -12px rgba(77,47,204,.5)}
+/* phones and small screens */
+.card .art{aspect-ratio:auto;width:100%}
+.has-dock .gal.l{padding-bottom:calc(clamp(48px,7vw,110px) + 170px)}
+@media(max-width:700px){.has-dock .gal.l{padding-bottom:260px}}
+/* phones: the gallery is drawn as on a wider screen and cropped, so it keeps the same curved library view as desktop with the current print mid-screen */
+@media(max-width:700px){.gscene{left:calc(50vw - 525px);right:auto;width:720px}}
+/* small phones: keep the logo clear of "My lessons" */
+@media(max-width:400px){.logo{font-size:16px}.right{gap:8px}#myBtn{font-size:14px}}
+/* list view: the free-call card at the end */
+.tcall{background:linear-gradient(150deg,rgba(77,47,204,.1),rgba(123,92,255,.04));border-color:rgba(77,47,204,.35)}
+.tcall .ic{font:italic 400 24px "Instrument Serif",serif}
+.tcall .go{margin-top:auto;padding:9px 16px;border-radius:99px;background:var(--vi);color:#fff;font:600 14px Geist,sans-serif;transition:background .3s,color .3s}
+.tcall:hover .go,.tcall:focus-visible .go{background:var(--ink)}
