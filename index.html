@@ -4,97 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brightdesk tutoring</title>
-<meta name="description" content="One-to-one online O Level and A Level tutoring in maths, physics, chemistry, biology and computer science. Cambridge syllabus, past-paper practice and a free 30-minute trial.">
+<meta name="description" content="One-to-one online tutoring for O Level, A Level, Bachelors and Masters students in maths, sciences and computer science. Pick one or more subjects, see your price per session, and book a free 30-minute trial.">
 <meta name="theme-color" content="#e9edf8">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Brightdesk tutoring: O &amp; A Level lessons">
-<meta property="og:description" content="One-to-one online lessons built around the Cambridge syllabus and real past papers. Book a free 30-minute trial.">
+<meta property="og:title" content="Brightdesk tutoring: O Level to Masters">
+<meta property="og:description" content="One-to-one online lessons from O Level to Masters. Pick your subjects, see the price per session, and book a free 30-minute trial.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 4l34 14-14 5-5 15z" fill="#fff" stroke="#0c0b0d" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="curL">View</span></div>
 <div class="peek" id="peek" aria-hidden="true"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="bar">
-  <span class="mono" style="color:var(--ink)">Sam Ahmed</span>
-  <nav class="pill" aria-label="Sections"><a href="#subjects">Subjects</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
-  <div class="right mono"><span id="clock">Karachi, PK</span><br><button type="button" id="myBtn">My lessons<span class="cnt" id="myCount">0</span></button></div>
+  <a class="logo" href="#top" aria-label="Brightdesk tutoring, back to top">Brightdesk<b>Tutoring</b></a>
+  <nav class="pill" id="mnav" aria-label="Sections"><button type="button" class="ponly hot" data-panel="call">Free 30-min call</button><button type="button" data-panel="portfolio">Our portfolio</button><button type="button" data-panel="work">How we work</button></nav>
+  <div class="right"><button type="button" id="myBtn">My lessons<span class="cnt" id="myCount">0</span></button><button type="button" class="btn cta" data-panel="call">Free 30-min call</button><button type="button" class="menu" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </header>
 
-<section class="band hero" id="top"><div class="wrap">
-  <div class="stage" id="stage">
-    <div class="me" aria-label="Tutor avatar"><svg viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd5ea"/><circle cx="96" cy="22" r="40" fill="#fff" opacity=".5"/><path d="M14 150c4-30 22-44 46-44s42 14 46 44z" fill="#4d2fcc"/><path d="M50 98h20v14c0 6-20 6-20 0z" fill="#d9a27f"/><ellipse cx="60" cy="70" rx="24" ry="29" fill="#e6b592"/><path d="M35 66c-2-24 12-36 27-36 17 0 28 12 25 36-4-10-10-16-26-17-12 0-21 6-26 17z" fill="#2a1f1a"/><circle cx="51" cy="72" r="2.6" fill="#0c0b0d"/><circle cx="69" cy="72" r="2.6" fill="#0c0b0d"/><path d="M52 86q8 6 16 0" fill="none" stroke="#0c0b0d" stroke-width="2.4" stroke-linecap="round"/><rect x="42" y="64" width="16" height="12" rx="5" fill="none" stroke="#0c0b0d" stroke-width="2"/><rect x="62" y="64" width="16" height="12" rx="5" fill="none" stroke="#0c0b0d" stroke-width="2"/><path d="M58 70h4" stroke="#0c0b0d" stroke-width="2"/></svg></div>
-    <div class="tagc"><svg viewBox="0 0 48 48"><path d="M6 4l34 14-14 5-5 15z" fill="#fff" stroke="#0c0b0d" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Grades as usual ↑</span></div>
+<section class="fly" id="top" aria-labelledby="heroH">
+  <div class="cam" id="cam">
+    <div class="scene">
+      <div class="world" id="world">
+        <div class="pl floor" aria-hidden="true"></div><div class="pl ceil" aria-hidden="true"></div><div class="pl wall wl" aria-hidden="true"></div><div class="pl wall wr" aria-hidden="true"></div>
+        <div class="pl endw" aria-hidden="true"><span>Brightdesk<small>Tutoring</small></span></div>
+        <div id="signs" role="group" aria-label="Choose your level"></div>
+      </div>
+    </div>
+    <div class="haze" aria-hidden="true"></div>
+    <div class="copy" id="copy">
+      <p class="mono">O Level · A Level · Bachelors · Masters</p>
+      <h1 class="big" id="heroH" aria-label="Your grades just levelled up."><span class="ln"><span class="w">Your</span> <span class="w">grades</span></span><span class="ln"><em class="w">just</em> <em class="w">levelled</em> <em class="w">up.</em></span></h1>
+      <p class="lede">One-to-one online lessons in maths, sciences and computer science, from your first O Level paper to your Masters thesis. Your first 30 minutes are free.</p>
+      <a class="btn cta" href="#choose">Choose your level ↓</a>
+    </div>
+    <p class="walk mono" id="walk" aria-hidden="true">Scroll to walk in</p>
+    <div class="ask" id="choose">
+      <h2 class="qh">Let's first discuss the <em>level</em> you're looking for</h2>
+    </div>
+    <p class="gate mono" id="gateHint">Choose a level · scroll back up to see the others</p>
   </div>
-  <p class="mono">O &amp; A Level tutor · Cambridge International</p>
-  <h1 class="big" aria-label="Your grades just levelled up."><span class="ln"><span class="w">Your</span> <span class="w">grades</span></span><span class="ln"><em class="w">just</em> <em class="w">levelled</em> <em class="w">up.</em></span></h1>
-  <p class="lede">One-to-one online lessons in maths, sciences and computer science, built around the syllabus and real past papers. Your first 30 minutes are free.</p>
-  <div class="lvl" role="group" aria-label="Choose level"><button type="button" data-lv="O" aria-pressed="true">O Level</button><button type="button" data-lv="A" aria-pressed="false">A Level</button><button type="button" data-lv="" aria-pressed="false">Both</button></div>
-</div></section>
-
-<section id="subjects" aria-label="Subjects">
-  <div class="car" id="car">
-    <div class="track" id="track" tabindex="0" aria-label="Subjects, drag or use arrow keys"></div>
-    <div class="dragme">← DRAG ME →</div>
-  </div>
-  <div class="cnav"><button type="button" id="prev" aria-label="Previous subject">←</button><button type="button" id="next" aria-label="Next subject">→</button></div>
-  <div class="codes" aria-hidden="true"><div id="codes"></div></div>
 </section>
 
-<section class="band" id="about"><div class="wrap intro">
-  <div class="rv"><p class="mono">Introduction</p>
+<section class="gal g" id="subjects" aria-labelledby="pickH">
+  <div class="gcam" id="gcam">
+    <div class="gscene"><div class="gworld" id="gworld"><div id="gwalls" aria-hidden="true"></div><div class="hall" id="hall"></div></div></div>
+    <div class="gfog" aria-hidden="true"></div>
+    <div class="gslot" id="gSlotG"></div>
+    <div class="gcopy">
+      <h2 class="sr" id="pickH">Pick your subjects</h2>
+      <p class="sr"><span class="stp">Step 2</span> <span id="gNow">You are walking past</span></p>
+      <p class="gname" id="gName" aria-hidden="true">Pick your subjects</p>
+    </div>
+    <div class="gside">
+      <p class="mono">Scroll or drag to walk round<br>Click a subject to add it</p>
+      <div class="gnav"><button type="button" id="gPrev" aria-label="Previous subject">←</button><button type="button" id="gNext" aria-label="Next subject">→</button></div>
+    </div>
+    <div class="gempty" id="gEmpty"><p class="mono"><span class="stp">Step 2</span>The gallery is empty</p><p>Choose what you're studying above, or pick a level here.</p></div>
+  </div>
+  <div class="wrap glist">
+    <div class="sh"><div><p class="mono" id="pickK">Step 2</p><h2>Pick your <em>subjects</em></h2></div><p>Choose one or more. Your price per session updates as you go, and two or more subjects get a discount or can share one combined session.</p></div>
+    <div class="gslot" id="gSlotL"></div>
+    <div class="tiles" id="tiles"></div>
+    <p class="sample">Prices are examples in Pakistani rupees; set your own in js/app.js before sharing.</p>
+  </div>
+  <div class="gbar" id="gbar">
+    <div class="gl"><button type="button" class="gback" id="gBack" aria-label="Back to choosing your level"><span aria-hidden="true">←</span><span class="gbt">All levels</span></button>
+    <div class="tabs" id="tabs" role="group" aria-label="Level"><span class="ind" id="ind" aria-hidden="true"></span></div></div>
+    <div class="gr">
+    <div class="vt" role="group" aria-label="View"><button type="button" data-view="g" aria-pressed="true">Gallery</button><button type="button" data-view="l" aria-pressed="false">List</button></div></div>
+  </div>
+</section>
+
+<!-- not shown on the page: the "Our portfolio" and "How we work" panels are built from this -->
+<div id="src" hidden>
+<div id="about">
+<div class="wrap intro">
+  <div class="rv"><div class="me" aria-label="Tutor avatar"><svg viewBox="0 0 120 150"><rect width="120" height="150" fill="#cfd5ea"/><circle cx="96" cy="22" r="40" fill="#fff" opacity=".5"/><path d="M14 150c4-30 22-44 46-44s42 14 46 44z" fill="#4d2fcc"/><path d="M50 98h20v14c0 6-20 6-20 0z" fill="#d9a27f"/><ellipse cx="60" cy="70" rx="24" ry="29" fill="#e6b592"/><path d="M35 66c-2-24 12-36 27-36 17 0 28 12 25 36-4-10-10-16-26-17-12 0-21 6-26 17z" fill="#2a1f1a"/><circle cx="51" cy="72" r="2.6" fill="#0c0b0d"/><circle cx="69" cy="72" r="2.6" fill="#0c0b0d"/><path d="M52 86q8 6 16 0" fill="none" stroke="#0c0b0d" stroke-width="2.4" stroke-linecap="round"/><rect x="42" y="64" width="16" height="12" rx="5" fill="none" stroke="#0c0b0d" stroke-width="2"/><rect x="62" y="64" width="16" height="12" rx="5" fill="none" stroke="#0c0b0d" stroke-width="2"/><path d="M58 70h4" stroke="#0c0b0d" stroke-width="2"/></svg></div>
+    <p class="mono">Introduction</p>
     <h2>I teach students who refuse to just memorise. Bridging the gap between <em>real understanding</em> and the <em>exam paper</em>.</h2></div>
   <div class="rv">
     <p>Most students don't need more notes. They need someone to explain the idea once, properly, and then show them exactly how Cambridge asks about it: the command words, the mark schemes, the traps in Paper 2.</p>
     <p>Lessons are one to one and online, recorded for revision, with past-paper questions marked every week. Parents get a short progress update each month.</p>
     <p class="sample">Name, story and avatar are sample content; replace with your own.</p>
   </div>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="sh rv"><h2>How it <em>works</em></h2><p>The same rhythm for every subject, so students always know what comes next.</p></div>
+</div>
+</div>
   <div class="steps">
     <article class="card rv"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#4d2fcc"/><circle cx="230" cy="40" r="70" fill="#fff" opacity=".12"/><rect x="60" y="40" width="180" height="100" rx="12" fill="#fff"/><rect x="76" y="58" width="90" height="10" rx="5" fill="#4d2fcc"/><rect x="76" y="78" width="148" height="8" rx="4" fill="#d2d7e8"/><rect x="76" y="94" width="120" height="8" rx="4" fill="#d2d7e8"/><rect x="76" y="114" width="60" height="16" rx="8" fill="#c42740"/></svg></div><div class="tx"><h3>Free <em>trial</em></h3><p>30 minutes to find weak topics and agree a plan before you pay anything.</p></div></article>
     <article class="card rv"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#c42740"/><circle cx="60" cy="140" r="80" fill="#fff" opacity=".1"/><rect x="50" y="30" width="200" height="112" rx="10" fill="#0c0b0d"/><rect x="58" y="38" width="184" height="96" rx="6" fill="#e9edf8"/><path d="M76 110q30-50 60-20t60-40" fill="none" stroke="#4d2fcc" stroke-width="5" stroke-linecap="round"/><circle cx="216" cy="56" r="12" fill="#c42740"/></svg></div><div class="tx"><h3>Weekly <em>lessons</em></h3><p>60 minutes on a shared whiteboard, recorded so you can rewatch before exams.</p></div></article>
     <article class="card rv"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="#9f81a3"/><g transform="rotate(-8 150 85)"><rect x="80" y="26" width="140" height="120" rx="6" fill="#fff"/><rect x="96" y="44" width="70" height="8" rx="4" fill="#0c0b0d"/><rect x="96" y="62" width="108" height="6" rx="3" fill="#d2d7e8"/><rect x="96" y="76" width="96" height="6" rx="3" fill="#d2d7e8"/><path d="M98 104l10 10 20-22" fill="none" stroke="#1d8a5a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="126" font-family="Instrument Serif" font-size="30" font-style="italic" fill="#c42740">A*</text></g></svg></div><div class="tx"><h3>Past <em>papers</em></h3><p>Topic-wise questions every week, marked against the official mark schemes.</p></div></article>
   </div>
   <div class="chips rv"><span>Mark schemes</span><span>Command words</span><span>Timed practice</span><span>Practical papers</span><span>Lesson recordings</span><span>Monthly parent update</span><span>WhatsApp doubts</span><span>Crash courses</span></div>
-</div></section>
+</div>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-  <div class="sh rv"><h2>Things I <em>teach</em></h2><p id="listP">Hover a subject to preview its topics. Click to book.</p></div>
-  <div class="list" id="list"></div>
-</div></section>
-
-<section class="band" id="pricing" style="padding-top:0"><div class="wrap">
-  <div class="sh rv"><h2>Simple <em>pricing</em></h2><p id="rateP">Showing O Level rates.</p></div>
-  <div class="packs" id="packs"></div>
-  <p class="sample">Prices are examples in Pakistani rupees; set your own before sharing.</p>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="wrap faq">
-  <div class="sh rv"><h2>Good <em>questions</em></h2></div>
-  <details><summary>Which exam boards do you cover?</summary><p>Cambridge International (CAIE) O Level and AS &amp; A Level. On Edexcel or another board? Message me and we'll compare syllabuses.</p></details>
-  <details><summary>Can I take more than one subject?</summary><p>Yes. Book each subject separately; packages can be split across subjects.</p></details>
-  <details><summary>What if I miss a lesson?</summary><p>Reschedule up to 12 hours before at no cost. You still get the recording and notes.</p></details>
-  <details><summary>Do you run crash courses before exams?</summary><p>Yes, from March to May: intensive past-paper sessions for each paper, in small groups.</p></details>
-</div></section>
-
-<section class="band finale" id="contact"><div class="wrap">
-  <p class="mono" id="exam">Next Cambridge series: May/June 2027</p>
-  <h2>Let's <em>talk.</em></h2>
-  <div class="grid2">
-    <div><p class="mono">Book</p><p style="margin:8px 0 16px">Start with a free 30-minute trial in any subject.</p><a class="btn ink" href="#subjects">Choose a subject</a></div>
-    <div><p class="mono">WhatsApp</p><p style="margin-top:8px">+92 300 0000000<br>Replies within a few hours</p></div>
-    <div><p class="mono">Email</p><p style="margin-top:8px">hello@brightdesk.example<br>For parents and schools</p></div>
+<div class="dock" id="dock" role="region" aria-label="Your session" inert>
+  <div class="dk-l">
+    <p class="mono"><span class="stp">Step 3</span>Your session</p>
+    <div class="dk-chips" id="dkChips"></div>
+    <div class="dk-mode" id="dkMode" role="group" aria-label="Session format" hidden><button type="button" data-mode="sep" aria-pressed="true">Separate sessions</button><button type="button" data-mode="tog" aria-pressed="false">One combined session</button></div>
   </div>
-  <div class="foot"><span>© Brightdesk tutoring · Sam Ahmed</span><span>Contact details are sample text</span></div>
-</div></section>
+  <div class="dk-r">
+    <small id="dkNote">per session</small>
+    <div class="odo" id="odo" aria-hidden="true"></div>
+    <span class="sr" id="dkSr" aria-live="polite"></span>
+    <small class="dk-save" id="dkSave"></small>
+  </div>
+  <button type="button" class="btn dk-book" id="dkBook">Book this →</button>
+</div>
 
 <dialog id="dlg" aria-labelledby="dT"></dialog>
+<dialog id="sheet" class="sheet" aria-labelledby="shT"></dialog>
 <dialog id="my" aria-labelledby="myT"><div class="dh"><div><h3 id="myT">My <em>lessons</em></h3><small>Saved in this browser only</small></div><button class="x" data-close aria-label="Close">×</button></div><div class="db" id="myBody"></div></dialog>
 
 <script src="js/app.js"></script>
